@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\MahasiswaController;
@@ -6,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BeritaController;
 
 Route::get('/', function () {
     return redirect()->route('mahasiswa.profil');
@@ -35,6 +35,16 @@ Route::get('/jurusan/create', [JurusanController::class, 'create'])
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
+    // Route untuk menampilkan form edit
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+// Route untuk memproses perubahan data
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
 
@@ -46,3 +56,9 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+    
+Route::get('/berita', [BeritaController::class, 'index']);
+
+Route::get('/berita/create', [BeritaController::class, 'create']);
+
+Route::post('/berita', [BeritaController::class, 'store']);
