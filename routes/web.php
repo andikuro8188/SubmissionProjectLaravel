@@ -6,6 +6,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/', function () {
     return redirect()->route('mahasiswa.profil');
@@ -62,3 +63,16 @@ Route::get('/berita', [BeritaController::class, 'index']);
 Route::get('/berita/create', [BeritaController::class, 'create']);
 
 Route::post('/berita', [BeritaController::class, 'store']);
+
+
+Route::get('/', function () {
+    return redirect('/inner');
+});
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});

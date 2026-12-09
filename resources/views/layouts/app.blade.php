@@ -1,72 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Praktikum Laravel')</title>
+    <title>@yield('judul')</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
-            color: #222;
+            margin: 30px;
         }
 
-        nav {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-            padding: 15px 0;
-            border-bottom: 1px solid #ccc;
-            margin-bottom: 25px;
-        }
-
-        a {
-            color: #1756a9;
+        nav a {
+            margin-right: 14px;
         }
 
         table {
-            width: 100%;
             border-collapse: collapse;
-            margin-top: 18px;
+            margin-top: 12px;
         }
 
         th, td {
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: left;
+            border: 1px solid #999;
+            padding: 6px 12px;
         }
 
         th {
-            background: #f3f3f3;
-        }
-
-        .alert {
-            padding: 12px;
-            margin: 15px 0;
-            border: 1px solid #999;
-        }
-
-        footer {
-            margin-top: 35px;
-            border-top: 1px solid #ccc;
-            padding-top: 15px;
+            background: #d9e2f3;
         }
     </style>
 </head>
+
 <body>
-    @include('partials.navbar')
 
-    <main>
-        <h1>@yield('title', 'Praktikum Laravel')</h1>
-        @yield('content')
-    </main>
+    <nav>
+        <a href="/inner">Inner Join</a>
+        <a href="/left">Left Join</a>
+        <a href="/relasi">Relasi</a>
+        <a href="/aktif">Anggota Aktif</a>
+        <a href="/jumlah">Jumlah Pinjam</a>
+    </nav>
 
-    <footer>
-        Praktikum Laravel Controller & Blade
-        &copy; {{ date('Y') }}
-    </footer>
+    <h2>@yield('judul')</h2>
+
+    @yield('isi')
+
 </body>
 </html>
